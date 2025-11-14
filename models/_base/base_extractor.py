@@ -66,7 +66,7 @@ class BaseExtractor(object):
             video_path (str): A path to the video.
         """
         # since the features are enclosed in a dict with another meta information we will iterate on kv
-        action2ext = {'save_numpy': '.npy', 'save_pickle': '.pkl'}
+        action2ext = {'save_numpy': '.npz', 'save_pickle': '.pkl'}
         action2savefn = {'save_numpy': write_numpy, 'save_pickle': write_pickle}
 
         # playing safe: the second check if files already exist and openable before possibly overwritting them
@@ -105,7 +105,7 @@ class BaseExtractor(object):
         if self.on_extraction == 'print':
             return False
 
-        action2ext = {'save_numpy': '.npy', 'save_pickle': '.pkl'}
+        action2ext = {'save_numpy': '.npz', 'save_pickle': '.pkl'}
         action2loadfn = {'save_numpy': load_numpy, 'save_pickle': load_pickle}
 
         if self.on_extraction in ['save_numpy', 'save_pickle']:

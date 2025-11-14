@@ -65,7 +65,7 @@ def get_cmd_api_feats(feature_type: str, file_keys: List[str], **patch_kwargs):
     with tempfile.TemporaryDirectory(suffix='_todel_video_features') as output_root:
         # to reduce the number of code lines, these two dicts are created
         action2loadfn = {'save_numpy': load_numpy, 'save_pickle': load_pickle}
-        action2ext = {'save_numpy': '.npy', 'save_pickle': '.pkl'}
+        action2ext = {'save_numpy': '.npz', 'save_pickle': '.pkl'}
         feat_out_cmd = {k: dict() for k in action2loadfn.keys()}
 
         # we are going to test both: `save_numpy` and `save_pickle`

@@ -250,7 +250,7 @@ def load_numpy(fpath):
     return np.load(fpath)
 
 def write_numpy(fpath, value):
-    return np.save(fpath, value)
+    return np.savez(fpath, value)
 
 def load_pickle(fpath):
     return pickle.load(open(fpath, 'rb'))
